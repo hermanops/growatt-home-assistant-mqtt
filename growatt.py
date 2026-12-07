@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #
-# Growatt 1000-S (S-series) over RS485 Modbus RTU.
+# Growatt 1000-S (S-series) over Modbus RTU.
 # Register map: Growatt Inverter Modbus RTU Protocol V3.04/V3.05.
 # Tested API: pymodbus 3.16.2 (Python 3.13, Debian 13). Uses `device_id=`.
 # NOTE: pymodbus <3.10 used `slave=`; this code no longer supports those versions.

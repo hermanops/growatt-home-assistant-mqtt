@@ -1,6 +1,7 @@
-Growatt Home Assistant MQTT
+Growatt Solar Monitor – MQTT & Home Assistant
+
 ----
-A Python application (Solarmon) that reads Growatt PV inverters over RS485/Modbus RTU and publishes telemetry to MQTT, with optional Home Assistant MQTT discovery.
+A Python application (Solarmon) that reads Growatt PV inverters over serial Modbus RTU and publishes telemetry to MQTT, with optional Home Assistant MQTT discovery.
 
 [Protocol Documentation](docs/README.md)
 
@@ -14,7 +15,8 @@ this repo, see [MIGRATION.md](MIGRATION.md) first.
 How to use
 ----
 - A Linux-based host running Python 3.10+ (Debian 12 or newer; for example, a Raspberry Pi)
-- Connect the host to the inverter's RS485 port with an RS485-to-USB adapter
+- Connect the host to the inverter's serial interface with a compatible USB-to-serial adapter. A USB-to-RS232 converter has been confirmed to work with the Growatt 1000-S.
+- The application uses Modbus RTU over a serial port (9600 baud, 8N1); it does not enforce whether the physical interface is RS232 or RS485.
 - Copy `solarmon.cfg.example` to `solarmon.cfg` and modify the config values to your setup as needed
 - Install as a systemd service (recommended): see [Installation](#installation-raspberry-pi--debian)
 - For a quick test without the service:
@@ -165,9 +167,9 @@ open (`Permission denied` / `Operation not permitted`), check the device with
 Troubleshooting
 ----
 - `Cleanup recv buffer before send: 0x0 0x0 ...` around sunrise and sunset is
-  harmless: the inverter powers its RS485 transceiver on/off and leaves null
+  harmless: the inverter powers its serial transceiver on/off and leaves null
   bytes on the line. pymodbus discards them. To hide these warnings, set
   `modbus_log_level = ERROR` in the `[solarmon]` section. If you see them at
-  midday, check RS485 termination (120 Ω) and bias resistors.
+  midday on an RS485 connection, check termination (120 Ω) and bias resistors.
 - At night the inverter has no power and does not answer; this is expected.
 - Follow the log: `journalctl -u solarmon -f`

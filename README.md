@@ -15,7 +15,7 @@ this repo, see [MIGRATION.md](MIGRATION.md) first.
 How to use
 ----
 - A Linux-based host running Python 3.10+ (Debian 12 or newer; for example, a Raspberry Pi)
-- Connect the host to the inverter's serial interface with a compatible USB-to-serial adapter. A USB-to-RS232 converter has been confirmed to work with the Growatt 100-S.
+- Connect the host to the inverter's serial interface with a compatible USB-to-serial adapter. A USB-to-RS232 converter has been confirmed to work with the Growatt 1000-S.
 - The application uses Modbus RTU over a serial port (9600 baud, 8N1); it does not enforce whether the physical interface is RS232 or RS485.
 - Copy `solarmon.cfg.example` to `solarmon.cfg` and modify the config values to your setup as needed
 - Install as a systemd service (recommended): see [Installation](#installation-raspberry-pi--debian)

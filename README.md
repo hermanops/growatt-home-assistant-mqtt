@@ -1,6 +1,7 @@
-Growatt Home Assistant MQTT
+Growatt Solar Monitor – MQTT & Home Assistant
+
 ----
-A Python application (Solarmon) that reads Growatt PV inverters over RS485/Modbus RTU and publishes telemetry to MQTT, with optional Home Assistant MQTT discovery.
+A Python application (Solarmon) that reads Growatt PV inverters over RS232 using Modbus RTU and publishes telemetry to MQTT, with optional Home Assistant MQTT discovery.
 
 [Protocol Documentation](docs/README.md)
 
@@ -14,7 +15,7 @@ this repo, see [MIGRATION.md](MIGRATION.md) first.
 How to use
 ----
 - A Linux-based host running Python 3.10+ (Debian 12 or newer; for example, a Raspberry Pi)
-- Connect the host to the inverter's RS485 port with an RS485-to-USB adapter
+- USB-to-RS232 serial cable, connected to the Growatt's RS232 communication port.
 - Copy `solarmon.cfg.example` to `solarmon.cfg` and modify the config values to your setup as needed
 - Install as a systemd service (recommended): see [Installation](#installation-raspberry-pi--debian)
 - For a quick test without the service:
